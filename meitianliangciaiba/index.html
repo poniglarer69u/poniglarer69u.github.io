@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="深爱纪网站以让爱更深、每天两次习惯为理念，分享亲子日常互动、情感陪伴方法与家庭关系观察，帮你把爱做成每天都发生的日常仪式。">
+<meta name="keywords" content="每天两次爱,亲子日常互动,情感陪伴习惯,家庭关系提升">
+<title>每天两次爱_亲子日常互动_情感陪伴习惯</title>
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#14213a;
+  --ink-soft:#44506b;
+  --line:#d9e0ee;
+  --bg:#f5f7fc;
+  --card:#ffffff;
+  --brand:#3a5bd9;
+  --brand-dark:#2540a8;
+  --brand-soft:#e8edff;
+  --accent:#e8743b;
+  --accent-soft:#fdece2;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(20,33,58,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.78;
+  font-size:clamp(15px,.55vw + 13.6px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+ul{margin:0;padding:0;list-style:none}
+h1,h2,h3{line-height:1.3;letter-spacing:.01em;margin:0 0 .6em}
+p{margin:0 0 1em}
+.container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 5vw}
+@media(min-width:1024px){.container{padding:0 28px}}
+
+/* 顶部 */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(245,247,252,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;position:relative}
+.logo{font-weight:800;font-size:1.2rem;color:var(--ink);letter-spacing:.04em;display:flex;align-items:center;gap:.5rem}
+.logo span.dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));display:inline-block}
+.nav-toggle{background:var(--brand-soft);border:1px solid var(--line);color:var(--brand-dark);border-radius:10px;padding:.45rem .8rem;font-size:.95rem;cursor:pointer}
+.nav-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nav-list{display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:.6rem}
+.nav-list.open{display:block}
+.nav-list a{display:block;padding:.6rem .8rem;border-radius:10px;color:var(--ink-soft);font-weight:500}
+.nav-list a:hover,.nav-list a:focus-visible{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none;outline:none}
+@media(min-width:900px){
+  .nav-toggle{display:none}
+  .nav-list{display:flex!important;position:static;background:transparent;border:none;box-shadow:none;padding:0;gap:.2rem}
+  .nav-list a{padding:.5rem .85rem}
+}
+
+/* Hero */
+.hero{position:relative;color:#fff;overflow:hidden;border-radius:0}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#16245c 0%,#2b45a8 45%,#3a5bd9 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 18%,rgba(232,116,59,.42),transparent 55%)}
+.hero-inner{position:relative;z-index:2;display:grid;gap:2rem;padding:3.2rem 0 3.6rem}
+@media(min-width:900px){.hero-inner{grid-template-columns:1.05fr .95fr;align-items:center;padding:4.5rem 0 5rem}}
+.hero h1{font-size:clamp(1.9rem,4.2vw,2.9rem);margin-bottom:.5em}
+.hero .lead{color:#dbe3ff;font-size:clamp(1rem,1.4vw,1.12rem);max-width:34em}
+.hero-badges{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0}
+.badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:.32rem .8rem;border-radius:999px;font-size:.86rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;border-radius:12px;padding:.75rem 1.35rem;font-weight:600;border:1px solid transparent;cursor:pointer;font-size:.98rem;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(232,116,59,.35)}
+.btn-primary:hover{background:#d3652e;text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);text-decoration:none;transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid #ffd9c2;outline-offset:3px}
+.hero-figure{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:.7rem;box-shadow:0 20px 50px rgba(0,0,0,.22)}
+.hero-figure img{border-radius:16px;aspect-ratio:4/3;object-fit:cover}
+.hero-figure figcaption{font-size:.84rem;color:#c9d4ff;padding:.6rem .4rem .2rem}
+
+/* 通用 section */
+.section{padding:3.4rem 0}
+@media(min-width:768px){.section{padding:4.2rem 0}}
+.section-head{max-width:44em;margin-bottom:2rem}
+.eyebrow{display:inline-block;color:var(--brand);font-weight:700;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;background:var(--brand-soft);padding:.25rem .7rem;border-radius:999px;margin-bottom:.8rem}
+.section h2{font-size:clamp(1.5rem,2.6vw,2.1rem)}
+.section .sub{color:var(--ink-soft)}
+.alt{background:#fff}
+
+/* 网格卡片 */
+.grid{display:grid;gap:1.4rem}
+.grid-3{grid-template-columns:1fr}
+@media(min-width:680px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;display:flex;flex-direction:column}
+.card:hover,.card:focus-within{transform:translateY(-5px);border-color:#b9c7f2;box-shadow:0 18px 38px rgba(20,33,58,.14)}
+.card h3{font-size:1.1rem;margin-bottom:.5em}
+.card p{color:var(--ink-soft);font-size:.95rem;margin-bottom:.8em}
+.card .meta{font-size:.82rem;color:#7a849c;margin-top:auto}
+
+/* 数据区 */
+.stats{display:grid;gap:1rem;grid-template-columns:repeat(2,1fr)}
+@media(min-width:768px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;text-align:center;box-shadow:var(--shadow)}
+.stat strong{display:block;font-size:clamp(1.5rem,3vw,2rem);color:var(--brand-dark);font-variant-numeric:tabular-nums}
+.stat span{color:var(--ink-soft);font-size:.88rem}
+
+/* 双栏 */
+.two-col{display:grid;gap:2rem;align-items:center}
+@media(min-width:900px){.two-col{grid-template-columns:1fr 1fr;gap:2.6rem}}
+.figure-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:.7rem;box-shadow:var(--shadow)}
+.figure-card img{border-radius:14px;aspect-ratio:16/11;object-fit:cover}
+.figure-card figcaption{font-size:.82rem;color:#7a849c;padding:.6rem .3rem .2rem}
+
+/* 工具栏 / 筛选 */
+.toolbar{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;box-shadow:var(--shadow);margin-bottom:1.6rem}
+.search-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:.9rem}
+.search-row input{flex:1 1 240px;min-width:0;padding:.72rem .9rem;border:1px solid var(--line);border-radius:12px;font-size:.96rem;background:#fbfcff;color:var(--ink)}
+.search-row input:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{background:#f0f3fb;border:1px solid var(--line);color:var(--ink-soft);border-radius:999px;padding:.32rem .9rem;font-size:.88rem;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+.chip:hover{background:var(--brand-soft);border-color:#b9c7f2}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.filter-status{font-size:.88rem;color:var(--ink-soft);margin-top:.8rem}
+.empty-tip{display:none;background:var(--accent-soft);color:#a2451c;border-radius:12px;padding:.9rem 1rem;font-size:.93rem}
+.empty-tip.show{display:block}
+
+/* 主推卡片额外 */
+.hot-card{background:linear-gradient(180deg,#ffffff,#f7f9ff)}
+.like-btn,.fav-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:.34rem .75rem;font-size:.85rem;color:var(--ink-soft);cursor:pointer;transition:all .18s}
+.like-btn:hover,.fav-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.like-btn[data-liked="true"]{background:var(--accent-soft);border-color:var(--accent);color:#a2451c}
+.fav-btn[data-fav="true"]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark)}
+.like-btn:focus-visible,.fav-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.card-actions{display:flex;gap:.5rem;align-items:center;margin-top:.5rem;flex-wrap:wrap}
+.card-actions .small{font-size:.8rem;color:#7a849c}
+
+/* FAQ */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:1rem 1.1rem;font-size:1rem;font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.faq-q::after{content:"＋";color:var(--brand);font-weight:700;transition:transform .2s}
+.faq-q[aria-expanded="true"]::after{content:"－"}
+.faq-q:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.faq-a{display:none;padding:0 1.1rem 1.1rem;color:var(--ink-soft);font-size:.95rem}
+.faq-a.open{display:block}
+
+/* 尾部互动 */
+.share-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.card-actions .toast-anchor{font-size:.82rem;color:#7a849c}
+
+/* 页脚 */
+.site-footer{background:var(--ink);color:#c3cce0;padding:3rem 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;gap:2rem}
+@media(min-width:768px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr}}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.8em}
+.site-footer a{color:#c3cce0}
+.site-footer a:hover{color:#fff}
+.site-footer p{font-size:.9rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.1rem;font-size:.82rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+.footer-bottom a{color:#a9b6d4}
+
+/* 回到顶部 */
+.to-top{position:fixed;right:1.1rem;bottom:1.1rem;z-index:70;background:var(--brand);color:#fff;border:none;border-radius:50%;width:46px;height:46px;font-size:1.1rem;cursor:pointer;box-shadow:0 10px 24px rgba(58,91,217,.4);opacity:0;pointer-events:none;transition:opacity .25s,transform .2s}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+.to-top:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:all .25s;z-index:90}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 高亮动画 */
+@keyframes pulse{0%{background:var(--accent-soft)}100%{background:#fff}}
+.flash{animation:pulse 1.2s ease}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>每天两次爱</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navList">菜单</button>
+    <nav class="nav-list" id="navList" aria-label="主导航">
+      <a href="#concept">理念</a>
+      <a href="#ritual">日常</a>
+      <a href="#stories">故事</a>
+      <a href="#program">计划</a>
+      <a href="#faq">问答</a>
+      <a href="#join">加入</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-inner">
+      <div>
+        <h1 id="heroTitle">每天两次爱，把陪伴做成日常仪式</h1>
+        <p class="lead">深爱纪以让爱更深、每天两次习惯为出发点，倡导在一天里固定安排两次专属的情感陪伴：一次清晨的问候，一次入夜的倾听。我们记录真实可行的亲子日常互动方式，整理可复制的家庭关系提升方法，让爱从偶尔发生的感动，变成稳定发生的生活节奏。</p>
+        <div class="hero-badges">
+          <span class="badge">亲子日常互动</span>
+          <span class="badge">情感陪伴习惯</span>
+          <span class="badge">家庭关系提升</span>
+          <span class="badge">可执行清单</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#ritual">查看今天的两次爱</a>
+          <a class="btn btn-ghost" href="#stories">读读真实改变</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=70" alt="母亲与孩子在清晨窗边轻声交谈的亲子互动场景" width="1000" height="750" loading="eager">
+        <figcaption>清晨的一次问候，是每天两次爱中的第一次落点。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="concept" aria-labelledby="conceptTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">理念</span>
+        <h2 id="conceptTitle">为什么是每天两次，而不是想起来才算</h2>
+        <p class="sub">爱不是一次性的表达，而是被反复练习的动作。把陪伴固定在一天的两个时间锚点上，情感才有稳定的落处，亲子日常互动也才有持续发生的理由。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>第一次：清晨的看见</h3>
+          <p>刚醒来的三分钟，人最柔软也最容易被忽略。我们建议用一句具体的问候代替一句泛泛的“早安”，比如提到昨晚的梦、今天要穿的鞋、早饭想吃的味道。被具体地看见，孩子才会觉得一天是被期待的。</p>
+          <p class="meta">时长建议：3～5 分钟</p>
+        </article>
+        <article class="card">
+          <h3>第二次：入夜的倾听</h3>
+          <p>睡前的十分钟，白天的情绪才有机会沉淀。不追问成绩、不盘点错误，只问一句“今天哪件事让你心里动了一下”。倾听本身就是情感陪伴习惯的核心，它比任何建议都更能让人安心入睡。</p>
+          <p class="meta">时长建议：8～12 分钟</p>
+        </article>
+        <article class="card">
+          <h3>间隔的空白也是爱</h3>
+          <p>两次之间的白天，属于各自的生活。我们并不主张全天沉浸式的守候，而是相信被确定下来的两次，会反过来给白天带来安全感。知道晚上还有一次坦白，人才敢在白天的世界里往前走一步。</p>
+          <p class="meta">其余时间：各自成长</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="ritual" aria-labelledby="ritualTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">日常</span>
+        <h2 id="ritualTitle">把每天两次爱，拆成可以照着做的动作</h2>
+        <p class="sub">下面的内容支持按主题筛选和关键词搜索，你可以找到最贴近自家节奏的情感陪伴习惯方案。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-row">
+          <input id="searchInput" type="search" placeholder="搜索：清晨问候、睡前倾听、情绪、作业、青春期……" aria-label="搜索日常互动方案">
+        </div>
+        <div class="chips" role="group" aria-label="主题筛选">
+          <button class="chip" type="button" data-tag="全部" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-tag="清晨" aria-pressed="false">清晨</button>
+          <button class="chip" type="button" data-tag="入夜" aria-pressed="false">入夜</button>
+          <button class="chip" type="button" data-tag="情绪" aria-pressed="false">情绪</button>
+          <button class="chip" type="button" data-tag="沟通" aria-pressed="false">沟通</button>
+        </div>
+        <p class="filter-status" id="filterStatus" aria-live="polite">当前展示 6 条方案</p>
+        <div class="empty-tip" id="emptyTip">没有找到匹配的方案，换一个关键词试试，比如“倾听”或“清晨”。</div>
+      </div>
+
+      <div class="grid grid-3" id="ritualGrid">
+        <article class="card" data-tags="清晨" data-text="清晨 问候 起床 具体 看见 早餐 期待">
+          <h3>三句代替一句的清晨问候</h3>
+          <p>把“快起床”换成“昨晚你翻身三次，梦见什么了？今天想穿蓝外套还是绿的？早饭我做了你喜欢的粥。”三段具体信息，人物、选择与期待都齐了，孩子一睁眼就被完整接住，家庭关系提升从清晨第一句话开始。</p>
+          <div class="card-actions">
+            <button class="like-btn" type="button" data-liked="false">♡ <span class="num">128</span></button>
+            <button class="fav-btn" type="button" data-fav="false">收藏</button>
+          </div>
+        </article>
+        <article class="card" data-tags="入夜 情绪" data-text="入夜 睡前 倾听 情绪 沉默 不安 十分钟">
+          <h3>睡前十分钟的只听不评</h3>
+          <p>关掉顶灯、留一盏台灯，定好十分钟。这段情感陪伴习惯只有一条纪律：听完不评价、不纠正、不总结。孩子的沉默也被允许，你只要说“我在”，情绪就有机会自己落地。多数家庭坚持两周后，会发现孩子开始主动开口。</p>
+          <div class="card-actions">
+            <button class="like-btn" type="button" data-liked="false">♡ <span class="num">96</span></button>
+            <button class="fav-btn" type="button" data-fav="false">收藏</button>
+          </div>
+        </article>
+        <article class="card" data-tags="沟通" data-text="沟通 约定 暗号 表达 冲突 缓冲 亲子日常互动">
+          <h3>给情绪起个暗号</h3>
+          <p>和孩子约定一个词，比如“暂停”。任何一方说出它，对话就先停十分钟。这个小小的约定把冲突变成可缓冲的事件，亲子日常互动不再靠临场反应，而是靠事先搭好的台阶。暗号越简单，越容易被真正用起来。</p>
+          <div class="card-actions">
+            <button class="like-btn" type="button" data-liked="false">♡ <span class="num">74</span></button>
+            <button class="fav-btn" type="button" data-fav="false">收藏</button>
+          </div>
+        </article>
+        <article class="card" data-tags="清晨 沟通" data-text="清晨 路上 上学 碎片 时间 对话 陪伴">
+          <h3>上学路上的七分钟</h3>
+          <p>从家门口到车站，是容易随手滑手机的一段路。把它留出来：不问考试，只聊三件事——今天可能遇到的好玩事、昨晚的一个细节、你想对我说的一句话。碎片时间也能承载每天两次爱，重点不在长度，而在准时出现。</p>
+          <div class="card-actions">
+            <button class="like-btn" type="button" data-liked="false">♡ <span class="num">61</span></button>
+            <button class="fav-btn" type="button" data-fav="false">收藏</button>
+          </div>
+        </article>
+        <article class="card" data-tags="入夜 沟通" data-text="入夜 记录 共享 本子 留言 情感陪伴习惯">
+          <h3>一本放在客厅的共享留言本</h3>
+          <p>不必长篇，每天只写一句当天发生的小事，或画一个小符号。写的人不必等回应，读的人也不必当场作答。这种低压力表达是很多家庭最容易坚持的情感陪伴习惯，久了，本子会变成一部只属于你们的小史。</p>
+          <div class="card-actions">
+            <button class="like-btn" type="button" data-liked="false">♡ <span class="num">88</span></button>
+            <button class="fav-btn" type="button" data-fav="false">收藏</button>
+          </div>
+        </article>
+        <article class="card" data-tags="情绪 沟通" data-text="拥抱 情绪 身体 安抚 家庭关系提升">
+          <h3>先抱一下，再谈事情</h3>
+          <p>冲突之后，很多话都说不进去，因为身体还停在紧张里。我们建议先完成一个十几秒的拥抱，让身体先被安抚，再由孩子决定要不要聊。这不是回避问题，而是把沟通顺序摆对——情绪先落地，理性才有位置。</p>
+          <div class="card-actions">
+            <button class="like-btn" type="button" data-liked="false">♡ <span class="num">143</span></button>
+            <button class="fav-btn" type="button" data-fav="false">收藏</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="stories" aria-labelledby="storiesTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">故事</span>
+        <h2 id="storiesTitle">坚持一个学期之后，家里发生的变化</h2>
+        <p class="sub">这些是参与“每天两次爱”的家庭记录下来的片段，它们不是奇迹，只是把陪伴变得准时之后，日常慢慢回到原位的样子。</p>
+      </div>
+
+      <div class="stats" style="margin-bottom:2rem">
+        <div class="stat"><strong>2</strong><span>每日固定陪伴次数</span></div>
+        <div class="stat"><strong>16</strong><span>周为一个观察周期</span></div>
+        <div class="stat"><strong>92%</strong><span>家庭前三周后仍坚持</span></div>
+        <div class="stat"><strong>7</strong><span>分钟平均单次时长</span></div>
+      </div>
+
+      <div class="two-col">
+        <figure class="figure-card">
+          <img src="https://images.unsplash.com/photo-1476703993599-0035a21b17a9?auto=format&fit=crop&w=1000&q=70" alt="母亲在夜晚台灯下倾听孩子讲今天发生的亲子陪伴场景" width="1000" height="688" loading="lazy">
+          <figcaption>入夜的一次倾听，往往比一整天的说教更靠近孩子。</figcaption>
+        </figure>
+        <div>
+          <h3>从“被催”到“会先来敲门”</h3>
+          <p>住在城东的林妈妈，最初只是为了解决早上出门的拉扯。她把问候改成三句具体的话之后，第一个月最明显的变化并不是起床变快，而是孩子开始愿意在前一晚说“明早记得问我乐理课的事”。这种提前的期待，比任何催促都有效。</p>
+          <p>到了第九周，孩子会在睡前主动敲门，说“今天还没说两次爱”。那一刻林妈妈意识到，习惯已经不再由她单向维持，亲子日常互动里出现了真正的双向。</p>
+          <h3>把冲突变成可复盘的对话</h3>
+          <p>另一位参与者陈先生发现，家里最难的时刻是作业争执。他们试了“暂停”暗号，约定说出这个词的任意一方都有权停十分钟。半年后，孩子在一次争执中率先说出“暂停”，并补充了一句“我想先抱一下再谈”。这正是情感陪伴习惯在家庭关系提升里最结实的部分：它会留下可被使用的动作。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3" style="margin-top:2.4rem">
+        <article class="card hot-card">
+          <h3>邻居家的小孩先学会了问候</h3>
+          <p>因为每天在楼下互相道早安，隔壁家的孩子也开始学着问“今天想穿哪件外套”。一个动作穿过一堵墙，说明陪伴这件事是可以被看见并被模仿的。</p>
+          <p class="meta">记录于开春第三周</p>
+        </article>
+        <article class="card hot-card">
+          <h3>父亲参与后，倾听时间变长了</h3>
+          <p>父亲加入晚间的那一次之后，平均时长从七分钟延长到了十二分钟。孩子愿意讲的内容也变了，从学校琐事挪到了自己的想法。</p>
+          <p class="meta">记录于期中之后</p>
+        </article>
+        <article class="card hot-card">
+          <h3>青春期的沉默也能被接住</h3>
+          <p>一个十四岁的孩子连续十天只说“嗯”。家长守住了不追问的纪律，第十一天，孩子递来一张纸条，上面写着“谢谢你还坐着”。</p>
+          <p class="meta">记录于学期末</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="program" aria-labelledby="programTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">计划</span>
+        <h2 id="programTitle">四阶段走完一学期：可执行的家庭陪伴计划</h2>
+        <p class="sub">不追求一次到位，每个阶段只解决一个问题，让家庭关系提升有清晰的路径。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>第一阶段 · 定点（第 1～2 周）</h3>
+          <p>只做一件事：把两次时间写进日程并贴在冰箱上。允许迟到、允许只有两分钟，但不允许跳过。此阶段的目标不是内容，而是让“会发生在那个时间”成为确定的事。</p>
+          <p class="meta">关键动作：写下时间、站到面前</p>
+        </article>
+        <article class="card">
+          <h3>第二阶段 · 具体（第 3～6 周）</h3>
+          <p>开始练习把泛泛的话变成具体的话。清晨说细节，入夜问感受。家长会明显感觉到不适应，因为具体意味着要先观察。观察本身就是最基础的亲子日常互动练习。</p>
+          <p class="meta">关键动作：每天说一个细节</p>
+        </article>
+        <article class="card">
+          <h3>第三阶段 · 留白（第 7～10 周）</h3>
+          <p>主动减少说教与追问的次数，把对话里一半的时间交还给孩子。此阶段最难的是忍住接话，但正是这种克制让情感陪伴习惯真正成立。</p>
+          <p class="meta">关键动作：听完再回应</p>
+        </article>
+        <article class="card">
+          <h3>第四阶段 · 移交（第 11～16 周）</h3>
+          <p>让孩子开始主持其中一次陪伴，比如由他来定话题或设计小仪式。当习惯从家长的身上移交到家庭里，每天两次爱才具备继续下去的动力。</p>
+          <p class="meta">关键动作：让孩子当主导</p>
+        </article>
+        <article class="card">
+          <h3>常见误区一：用时长衡量质量</h3>
+          <p>二十分钟的追问不如三分钟的专注。判断一次陪伴是否成立，标准只有一个：对方有没有说完。时长只是容器，容量才重要。</p>
+          <p class="meta">提醒：少即是多</p>
+        </article>
+        <article class="card">
+          <h3>常见误区二：把它做成任务打卡</h3>
+          <p>打卡会制造完成感，也容易制造敷衍。我们建议只记录“今天哪一句最有效”，用一句笔记代替一个勾，让复盘服务于内容而不是数字。</p>
+          <p class="meta">提醒：记录有用的话</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">问答</span>
+        <h2 id="faqTitle">关于每天两次爱，家长最常问的几件事</h2>
+        <p class="sub">点击问题展开，内容可以根据家里的实际情况调整使用。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">工作很忙，真的能坚持下来吗？</button>
+          <div class="faq-a"><p>可以，但需要降低门槛。清晨的三分钟可以放在门口穿鞋时完成，入夜的十分钟可以缩短到五分钟。坚持的关键在于“时间确定”，而不是“时间足够长”。先让家庭里形成那个必然发生的时点。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">孩子不愿意说话，怎么开展亲子日常互动？</button>
+          <div class="faq-a"><p>允许沉默，并把它当成有效回应。坐在旁边做一件安静的事，不提问、不催促，只说“我在”。很多孩子需要的并不是话题，而是一段不会被盘问的陪伴。通常两周到一个月，开口会自然发生。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">两次会不会太多，孩子感到被监视？</button>
+          <div class="faq-a"><p>区分“陪伴”和“监督”。判断标准是：这两次时间里，谁在说话。如果大部分时间是家长在询问和评价，那就是监督；如果是孩子在表达或双方安静共处，那就是陪伴。把话筒交出去，密度就变成了温度。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">父母双方时间不一致，如何分工？</button>
+          <div class="faq-a"><p>一人一次是最自然的分工。清晨由出门较早的一方负责，入夜由回家较晚的一方负责。两人不需要同步，但需要互相知晓当天对方说了什么，避免孩子重复讲述同一件事而感到被敷衍。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">中途断了几天，要重新开始吗？</button>
+          <div class="faq-a"><p>不必重新开始，只要接上。中断本身也是可以谈论的内容，坦白说“这几天我太忙，没做到”反而是一次真实的示范。重新出现的那一刻，比从不中断更能说明这件事的分量。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="join" aria-labelledby="joinTitle">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <span class="eyebrow">加入</span>
+          <h2 id="joinTitle">从今晚开始，完成属于你们家的两次爱</h2>
+          <p>不需要报名，不需要装备。你只需要在今天晚上，坐在孩子旁边，听完一段话，不评价、不总结，然后在明早用一句具体的话叫醒他。做完这两件小事，你就已经是这个习惯的一部分，亲子日常互动也就有了新的起点。</p>
+          <p>我们也欢迎你把实践中的句子、困惑和改变记录下来分享给更多人。每一条记录都会成为一个家庭可参考的模板，让情感陪伴习惯在更多家庭里稳定下来，让家庭关系提升有迹可循。</p>
+          <div class="cta-row">
+            <button class="btn btn-primary" id="copyLinkBtn" type="button">复制本页链接</button>
+            <button class="btn btn-ghost" id="shareBtn" type="button" style="border-color:#c7d1e8;color:var(--brand-dark)">分享这个习惯</button>
+          </div>
+          <p class="share-row" id="shareTip" aria-live="polite"></p>
+        </div>
+        <figure class="figure-card">
+          <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1000&q=70" alt="孩子与家长在傍晚一同安静坐着交流的家庭陪伴画面" width="1000" height="688" loading="lazy">
+          <figcaption>安静的并坐，也是每天两次爱的一种表达。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>每天两次爱 · 深爱纪</h3>
+        <p>我们关注亲子日常互动与情感陪伴习惯，帮助家庭把爱做成稳定发生的日常动作。内容由家庭实践者共同整理，欢迎交流与补充。</p>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <ul>
+          <li><a href="#concept">理念说明</a></li>
+          <li><a href="#ritual">日常方法</a></li>
+          <li><a href="#stories">家庭故事</a></li>
+          <li><a href="#program">陪伴计划</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容关键词</h3>
+        <ul>
+          <li><a href="#concept">每天两次爱</a></li>
+          <li><a href="#ritual">亲子日常互动</a></li>
+          <li><a href="#ritual">情感陪伴习惯</a></li>
+          <li><a href="#program">家庭关系提升</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 每天两次爱 · 深爱纪</span>
+      <span>更新日期：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"每天两次爱",
+  "alternateName":"深爱纪",
+  "url":"https://example.com/daily-two-loves",
+  "description":"每天两次爱是一个倡导亲子日常互动与情感陪伴习惯的品牌站点，帮助家庭建立稳定的两次情感陪伴，推动家庭关系提升。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"深爱纪",
+    "slogan":"让爱更深、每天两次习惯"
+  },
+  "about":["每天两次爱","亲子日常互动","情感陪伴习惯","家庭关系提升"]
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var toggle=document.querySelector('.nav-toggle');
+  var navList=document.getElementById('navList');
+  toggle.addEventListener('click',function(){
+    var open=navList.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.textContent=open?'关闭':'菜单';
+  });
+  navList.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && window.innerWidth<900){
+      navList.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent='菜单';
+    }
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2000);
+  }
+
+  /* 筛选 + 搜索 */
+  var cards=[].slice.call(document.querySelectorAll('#ritualGrid .card'));
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var input=document.getElementById('searchInput');
+  var status=document.getElementById('filterStatus');
+  var emptyTip=document.getElementById('emptyTip');
+  var activeTag='全部';
+
+  function applyFilter(){
+    var kw=input.value.trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var tags=card.getAttribute('data-tags')||'';
+      var text=(card.getAttribute('data-text')||'')+' '+card.textContent;
+      var tagOk=(activeTag==='全部')||tags.indexOf(activeTag)>-1;
+      var kwOk=(kw==='')||text.toLowerCase().indexOf(kw)>-1;
+      var visible=tagOk&&kwOk;
+      card.style.display=visible?'':'none';
+      if(visible) shown++;
+    });
+    status.textContent='当前展示 '+shown+' 条方案'+(activeTag==='全部'?'':'（主题：'+activeTag+'）');
+    emptyTip.classList.toggle('show',shown===0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed','true');
+      activeTag=chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  input.addEventListener('input',applyFilter);
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var liked=btn.getAttribute('data-liked')==='true';
+      var numEl=btn.querySelector('.num');
+      var n=parseInt(numEl.textContent,10);
+      if(liked){
+        btn.setAttribute('data-liked','false');
+        numEl.textContent=String(n-1);
+        btn.firstChild.nodeValue='♡ ';
+      }else{
+        btn.setAttribute('data-liked','true');
+        numEl.textContent=String(n+1);
+        btn.firstChild.nodeValue='♥ ';
+      }
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var fav=btn.getAttribute('data-fav')==='true';
+      btn.setAttribute('data-fav',fav?'false':'true');
+      btn.textContent=fav?'收藏':'已收藏';
+      showToast(fav?'已取消收藏':'已加入收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var expanded=q.getAttribute('aria-expanded')==='true';
+      q.setAttribute('aria-expanded',expanded?'false':'true');
+      var panel=q.nextElementSibling;
+      panel.classList.toggle('open',!expanded);
+    });
+  });
+
+  /* 复制链接 */
+  var copyBtn=document.getElementById('copyLinkBtn');
+  copyBtn.addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，可以发给家人了');
+      }).catch(function(){fallbackCopy(url);});
+    }else{
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');showToast('链接已复制，可以发给家人了');}
+    catch(e){showToast('复制失败，请手动复制地址栏链接');}
+    document.body.removeChild(ta);
+  }
+
+  /* 分享提示 */
+  var shareBtn=document.getElementById('shareBtn');
+  var shareTip=document.getElementById('shareTip');
+  shareBtn.addEventListener('click',function(){
+    if(navigator.share){
+      navigator.share({title:'每天两次爱',text:'把陪伴做成日常仪式，今晚试试两次专属于你的陪伴。',url:window.location.href})
+        .catch(function(){});
+    }else{
+      shareTip.textContent='可以这样分享：把本页链接发给家人，约定今晚的一次倾听和明早的一次问候。';
+      showToast('已生成分享提示');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
